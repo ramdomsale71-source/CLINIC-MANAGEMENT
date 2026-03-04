@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Inventory Report</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            padding: 60px 50px;
+            color: #333;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        .print-button-container {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #2E6F40 0%, #253D2C 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 0px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-print:hover {
+            background: #253D2C;
+            transform: translateY(-1px);
+        }
+
+        .btn-print:active {
+            transform: translateY(0px);
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 40px;
+            margin-bottom: 50px;
+            border-bottom: 3px solid #2E6F40;
+        }
+
+        .clinic-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .clinic-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #253D2C;
+            margin: 0 0 8px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .clinic-subtitle {
+            font-size: 13px;
+            color: #68BA7F;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .report-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #253D2C;
+            margin: 50px 0 10px 0;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .report-date {
+            text-align: center;
+            color: #99a;
+            font-size: 12px;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #2E6F40 0%, #253D2C 100%);
+        }
+
+        th {
+            color: white;
+            padding: 14px 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #e8e8e8;
+            font-size: 12px;
+            color: #444;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s ease;
+        }
+
+        tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8fafb;
+        }
+
+        tbody tr:hover {
+            background-color: #f0f8f4;
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #e8e8e8;
+            text-align: center;
+            font-size: 11px;
+            color: #888;
+            line-height: 1.8;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        .summary-section {
+            display: flex;
+            gap: 30px;
+            margin: 40px 0 0 0;
+            padding-top: 20px;
+            border-top: 1px solid #e8e8e8;
+        }
+
+        .summary-item {
+            flex: 1;
+        }
+
+        .summary-label {
+            font-size: 11px;
+            color: #888;
+            font-weight: 600;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #253D2C;
+            margin: 0;
+        }
+
+        @media print {
+            .print-button-container {
+                display: none;
+            }
+            body {
+                padding: 40px;
+            }
+            .header {
+                border-bottom: 3px solid #2E6F40 !important;
+                padding-bottom: 40px;
+                margin-bottom: 50px;
+            }
+            .summary-section {
+                background: transparent !important;
+                border: none !important;
+                border-top: 1px solid #e8e8e8 !important;
+                margin: 40px 0 0 0 !important;
+                padding-top: 20px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .summary-label {
+                color: #888 !important;
+            }
+            .summary-value {
+                color: #253D2C !important;
+            }
+            th {
+                background: #2E6F40 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            thead {
+                background: #2E6F40 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            @page {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="print-button-container">
+        <button class="btn-print" onclick="window.print()">🖨️ Print This Report</button>
+    </div>
+
+    <div class="header">
+        <p class="clinic-name"><i class="fas fa-prescription-bottle-medical"></i> Clinic & Medical Services</p>
+        <p class="clinic-subtitle">School-Based Medicine Inventory</p>
+    </div>
+
+    <p class="report-title">MEDICINE INVENTORY REPORT</p>
+    <p class="report-date" id="reportDate">Prepared on [DATE]</p>
+
+    <div id="tableContainer"></div>
+
+    <div class="summary-section" id="summarySection" style="display: none;">
+        <div class="summary-item">
+            <div class="summary-label">Total Medicines</div>
+            <p class="summary-value" id="totalMedicines">0</p>
+        </div>
+        <div class="summary-item">
+            <div class="summary-label">Total Quantity</div>
+            <p class="summary-value" id="totalQuantity">0</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>This is an official document from the School Clinic Management System.</p>
+        <p>For inquiries, contact the Clinic Administrator.</p>
+    </div>
+
+    <script>
+        // Use DOMContentLoaded to prevent blocking
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeReport);
+        } else {
+            initializeReport();
+        }
+        
+        function initializeReport() {
+            // Get report data from localStorage
+            const reportDate = localStorage.getItem('inventoryReportDate') || new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            const tableHTML = localStorage.getItem('inventoryReportTable') || '';
+            
+            // Update date
+            document.getElementById('reportDate').textContent = 'Prepared on ' + reportDate;
+            
+            // Insert table
+            if (tableHTML) {
+                document.getElementById('tableContainer').innerHTML = tableHTML;
+                
+                // Calculate totals from the inserted table
+                const table = document.getElementById('tableContainer').querySelector('table');
+                if (table) {
+                    // Stock Qty is always column index 2 in the original data
+                    const rows = Array.from(table.querySelectorAll('tbody tr'));
+                    const totalMedicines = rows.length;
+                    let totalQuantity = 0;
+                    
+                    rows.forEach(row => {
+                        // Get the Stock Qty column (3rd column, index 2)
+                        const quantityCell = row.cells[2];
+                        if (quantityCell) {
+                            // Extract number from text like "[ 5 ]"
+                            const quantityText = quantityCell.textContent.trim();
+                            const numberMatch = quantityText.match(/\d+/);
+                            if (numberMatch) {
+                                totalQuantity += parseInt(numberMatch[0]);
+                            }
+                        }
+                    });
+                    
+                    // Update summary with calculated values
+                    document.getElementById('totalMedicines').textContent = totalMedicines;
+                    document.getElementById('totalQuantity').textContent = totalQuantity;
+                    document.getElementById('summarySection').style.display = 'flex';
+                }
+            } else {
+                document.getElementById('tableContainer').innerHTML = '<p style="text-align: center; color: #999;">No inventory data available</p>';
+            }
+            
+            // Clear localStorage immediately
+            localStorage.removeItem('inventoryReportDate');
+            localStorage.removeItem('inventoryReportTable');
+            localStorage.removeItem('inventoryTotalMedicines');
+            localStorage.removeItem('inventoryTotalQuantity');
+        }
+    </script>
+</body>
+</html>

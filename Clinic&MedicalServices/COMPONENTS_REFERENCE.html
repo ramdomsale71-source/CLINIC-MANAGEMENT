@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design System Components - Clinic & Medical Services</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Modern CSS Files -->
+    <link rel="stylesheet" href="assets/css/modern-template.css">
+    <link rel="stylesheet" href="assets/css/style-modern.css">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        .component-section {
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 32px;
+            animation: fadeIn 0.4s ease;
+        }
+        
+        .component-section h2 {
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+            color: var(--primary-dark);
+        }
+        
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+        
+        .component-example {
+            background: var(--primary-bg);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--primary-bg-light);
+        }
+        
+        .component-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gray-600);
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        
+        code {
+            background: var(--gray-100);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: var(--danger-color);
+            font-size: 13px;
+        }
+        
+        pre {
+            background: var(--gray-900);
+            color: var(--gray-100);
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 16px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="navbar">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-hospital"></i>
+            </div>
+            <span>Clinic & Medical Services - Design System</span>
+        </div>
+        <nav class="navbar-right">
+            <span class="user-info">
+                <i class="fa-solid fa-palette"></i> Design Reference
+            </span>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Title -->
+        <div style="text-align: center; margin: 40px 0;">
+            <h1>Design System Components</h1>
+            <p style="font-size: 16px; color: var(--gray-600);">
+                Complete reference guide for all UI components and styling patterns
+            </p>
+        </div>
+
+        <!-- Colors Section -->
+        <div class="component-section">
+            <h2><i class="fa-solid fa-palette"></i> Color Palette</h2>
+            
+            <div class="component-grid">
+                <div>
+                    <div class="component-label">Primary</div>
+                    <div style="background: var(--primary); height: 100px; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; color: white; padding: 16px; font-weight: 600;">
+                        #16a34a
+                    </div>
+                </div>
+                <div>
+                    <div class="component-label">Primary Dark</div>
+                    <div style="background: var(--primary-dark); height: 100px; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; color: white; padding: 16px; font-weight: 600;">
+                        #15803d
+                    </div>
+                </div>
+                <div>
+                    <div class="component-label">Danger</div>
+                    <div style="background: var(--danger); height: 100px; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; color: white; padding: 16px; font-weight: 600;">
+                        #dc2626
+                    </div>
+                </div>
+                <div>
+                    <div class="component-label">Warning</div>
+                    <div style="background: var(--warning); height: 100px; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; color: white; padding: 16px; font-weight: 600;">
+                        #f59e0b
+                    </div>
+                </div>
+                <div>
+                    <div class="component-label">Info</div>
+                    <div style="background: var(--info); height: 100px; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; color: white; padding: 16px; font-weight: 600;">
+                        #0891b2
+                    </div>
+                </div>
+                <div>
+                    <div class="component-label">Success</div>
+                    <div style="background: var(--success); height: 100px; border-radius: 8px; display: flex; align-items: flex-end; justify-content: center; color: white; padding: 16px; font-weight: 600;">
+                        #16a34a
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Buttons Section -->
+        <div class="component-section">
+            <h2><i class="fa-solid fa-hand"></i> Buttons</h2>
+            
+            <div class="component-grid">
+                <div class="component-example">
+                    <div class="component-label">Primary Button</div>
+                    <button class="btn btn-primary">
+                        <i class="fa-solid fa-save"></i> Save
+                    </button>
+                    <pre><code>&lt;button class="btn btn-primary"&gt;</code></pre>
+                </div>
+                
+                <div class="component-example">
+                    <div class="component-label">Secondary Button</div>
+                    <button class="btn btn-secondary">
+                        <i class="fa-solid fa-times"></i> Cancel
+                    </button>
+                    <pre><code>&lt;button class="btn btn-secondary"&gt;</code></pre>
+                </div>
+                
+                <div class="component-example">
+                    <div class="component-label">Outline Button</div>
+                    <button class="btn btn-outline">
+                        <i class="fa-solid fa-download"></i> Export
+                    </button>
+                    <pre><code>&lt;button class="btn btn-outline"&gt;</code></pre>
+                </div>
+                
+                <div class="component-example">
+                    <div class="component-label">Danger Button</div>
+                    <button class="btn btn-danger">
+                        <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                    <pre><code>&lt;button class="btn btn-danger"&gt;</code></pre>
+                </div>
+
+                <div class="component-example">
+                    <div class="component-label">Warning Button</div>
+                    <button class="btn btn-warning">
+                        <i class="fa-solid fa-exclamation"></i> Confirm
+                    </button>
+                    <pre><code>&lt;button class="btn btn-warning"&gt;</code></pre>
+                </div>
+
+                <div class="component-example">
+                    <div class="component-label">Success Button</div>
+                    <button class="btn btn-success">
+                        <i class="fa-solid fa-check"></i> Approve
+                    </button>
+                    <pre><code>&lt;button class="btn btn-success"&gt;</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Inputs Section -->
+        <div class="component-section">
+            <h2><i class="fa-solid fa-keyboard"></i> Form Inputs</h2>
+            
+            <div class="component-grid">
+                <div class="component-example">
+                    <div class="component-label">Text Input</div>
+                    <input type="text" class="form-input" placeholder="Enter text...">
+                </div>
+                
+                <div class="component-example">
+                    <div class="component-label">Email Input</div>
+                    <input type="email" class="form-input" placeholder="your@email.com">
+                </div>
+                
+                <div class="component-example">
+                    <div class="component-label">Date Input</div>
+                    <input type="date" class="form-input">
+                </div>
+
+                <div class="component-example">
+                    <div class="component-label">Select Drop-down</div>
+                    <select class="form-input">
+                        <option>-- Select an option --</option>
+                        <option>Option 1</option>
+                        <option>Option 2</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="margin-top: 24px;">
+                <div class="component-label">Text Area</div>
+                <div class="component-example">
+                    <textarea class="form-input" rows="4" placeholder="Enter detailed information..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards Section -->
+        <div class="component-section">
+            <h2><i class="fa-solid fa-layer-group"></i> Cards</h2>
+            
+            <div class="component-grid">
+                <div class="card">
+                    <h4>Standard Card</h4>
+                    <p>This is a standard card with a green border and subtle shadow. Hover over it to see the effect.</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">Card with Header</div>
+                    <p>This card includes a colored header section.</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-number">24</div>
+                    <div class="stat-label">Total Incidents</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alerts Section -->
+        <div class="component-section">
+            <h2><i class="fa-solid fa-triangle-exclamation"></i> Alerts</h2>
+            
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="alert alert-success">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>Success! Operation completed successfully.</span>
+                </div>
+
+                <div class="alert alert-danger">
+                    <i class="fa-solid fa-exclamation-circle"></i>
+                    <span>Error! An error occurred. Please try again.</span>
+                </div>
+
+                <div class="alert alert-warning">
+                    <i class="fa-solid fa-exclamation-triangle"></i>
+                    <span>Warning! Please review the following information.</span>
+                </div>
+
+                <div class="alert alert-info">
+                    <i class="fa-solid fa-info-circle"></i>
+                    <span>Info! This is an informational message.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tables Section -->
+        <div class="component-section">
+            <h2><i class="fa-solid fa-table"></i> Tables</h2>
+            
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>John Doe</td>
+                        <td>john@example.com</td>
+                        <td><span class="text-success" style="font-weight: 600;">Active</span></td>
+                        <td><a href="#">Edit</a> | <a href="#">Delete</a></td>
+                    </tr>
+                    <tr>
+                        <td>Jane Smith</td>
+                        <td>jane@example.com</td>
+                        <td><span class="text-warning" style="font-weight: 600;">Pending</span></td>
+                        <td><a href="#">Edit</a> | <a href="#">Delete</a></td>
+                    </tr>
+                    <tr>
+                        <td>Bob Johnson</td>
+                        <td>bob@example.com</td>
+                        <td><span class="text-danger" style="font-weight: 600;">Inactive</span></td>
+                        <td><a href="#">Edit</a> | <a href="#">Delete</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Typography Section -->
+        <div class="component-section">
+            <h2><i class="fa-solid fa-font"></i> Typography</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;">
+                <div>
+                    <h1>Heading 1 (32px)</h1>
+                    <p style="color: var(--gray-600); font-size: 13px;">Font Weight: 800</p>
+                </div>
+                
+                <div>
+                    <h2>Heading 2 (28px)</h2>
+                    <p style="color: var(--gray-600); font-size: 13px;">Font Weight: 700</p>
+                </div>
+                
+                <div>
+                    <h3>Heading 3 (24px)</h3>
+                    <p style="color: var(--gray-600); font-size: 13px;">Font Weight: 700</p>
+                </div>
+
+                <div>
+                    <h4>Heading 4 (20px)</h4>
+                    <p style="color: var(--gray-600); font-size: 13px;">Font Weight: 700</p>
+                </div>
+
+                <div>
+                    <p style="font-size: 14px; margin:0;">Body Text (14px regular)</p>
+                    <p style="color: var(--gray-600); font-size: 13px;">Font Weight: 400</p>
+                </div>
+
+                <div>
+                    <small style="font-size: 12px;">Small Text (12px)</small>
+                    <p style="color: var(--gray-600); font-size: 13px;">For captions and hints</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 24px; padding: 20px; background: var(--primary-bg); border-radius: 8px; border: 1px solid var(--primary-bg-light);">
+                <p style="margin: 0; font-weight: 600; color: var(--primary);">All text uses Inter font family from Google Fonts</p>
+            </div>
+        </div>
+
+        <!-- Stats Grid Section -->
+        <div class="component-section">
+            <h2><i class="fa-solid fa-chart-bar"></i> Stats Cards</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card incidents">
+                    <div class="stat-number">156</div>
+                    <div class="stat-label">Total Incidents</div>
+                </div>
+                
+                <div class="stat-card clearances">
+                    <div class="stat-number">89</div>
+                    <div class="stat-label">Clearances Issued</div>
+                </div>
+                
+                <div class="stat-card records">
+                    <div class="stat-number">342</div>
+                    <div class="stat-label">Medical Records</div>
+                </div>
+
+                <div class="stat-card today">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">Incidents Today</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Layouts -->
+        <div class="component-section">
+            <h2><i class="fa-solid fa-border-all"></i> Layout Grids</h2>
+            
+            <h4 style="margin-top: 20px; margin-bottom: 16px;">2-Column Grid</h4>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 20px;">
+                <div class="component-example">Column 1</div>
+                <div class="component-example">Column 2</div>
+            </div>
+
+            <h4 style="margin-top: 20px; margin-bottom: 16px;">3-Column Grid</h4>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                <div class="component-example">Column 1</div>
+                <div class="component-example">Column 2</div>
+                <div class="component-example">Column 3</div>
+            </div>
+        </div>
+
+        <!-- Utility Classes -->
+        <div class="component-section">
+            <h2><i class="fa-solid fa-toolbox"></i> Utility Classes</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div>
+                    <h5 style="margin-bottom: 12px;">Text Colors</h5>
+                    <p class="text-primary">Primary Text</p>
+                    <p class="text-danger">Danger Text</p>
+                    <p class="text-warning">Warning Text</p>
+                    <p class="text-success">Success Text</p>
+                    <p class="text-muted">Muted Text</p>
+                </div>
+
+                <div>
+                    <h5 style="margin-bottom: 12px;">Text Styles</h5>
+                    <p class="text-center">Centered Text</p>
+                    <p class="text-left">Left Aligned</p>
+                    <p class="text-right">Right Aligned</p>
+                    <p><strong class="font-bold">Bold Text</strong></p>
+                    <p><span class="uppercase">uppercase text</span></p>
+                </div>
+
+                <div>
+                    <h5 style="margin-bottom: 12px;">Background Colors</h5>
+                    <div style="padding: 8px; background: white; border: 1px solid #ccc; margin-bottom: 8px; border-radius: 4px;">.bg-white</div>
+                    <div style="padding: 8px; background: var(--gray-100); margin-bottom: 8px; border-radius: 4px;">.bg-light</div>
+                    <div style="padding: 8px; background: var(--primary-bg); margin-bottom: 8px; border-radius: 4px;">.bg-primary-light</div>
+                    <div style="padding: 8px; background: var(--primary); color: white; border-radius: 4px;">.bg-primary</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spacing Examples -->
+        <div class="component-section">
+            <h2><i class="fa-solid fa-expand"></i> Spacing System</h2>
+            
+            <table class="table" style="font-size: 13px;">
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Value</th>
+                        <th>Example Class</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>--space-1</code></td>
+                        <td>4px</td>
+                        <td><code>mt-1, mb-1, p-1</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>--space-2</code></td>
+                        <td>8px</td>
+                        <td><code>mt-2, mb-2, p-2</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>--space-3</code></td>
+                        <td>12px</td>
+                        <td><code>mt-3, mb-3</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>--space-4</code></td>
+                        <td>16px</td>
+                        <td><code>mt-4, mb-4, p-4</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>--space-5</code></td>
+                        <td>20px</td>
+                        <td><code>mt-5, mb-5</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>--space-6</code></td>
+                        <td>24px</td>
+                        <td><code>mt-6, mb-6, p-6</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Info Box -->
+        <div style="background: var(--info-light); border-left: 4px solid var(--info); padding: 20px; border-radius: 8px; margin-bottom: 40px;">
+            <p style="margin: 0; color: var(--info);">
+                <strong><i class="fa-solid fa-info-circle"></i> Pro Tip:</strong> 
+                Always use CSS variables and utility classes instead of hardcoding colors and spacing. This makes future updates easier!
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div style="background: var(--gray-100); padding: 40px 20px; text-align: center; color: var(--gray-600); border-top: 2px solid var(--primary); margin-top: 60px;">
+        <p style="margin: 0;">
+            <i class="fa-solid fa-heart" style="color: var(--danger);"></i> 
+            Clinic & Medical Services Design System v2.0
+        </p>
+        <p style="margin: 10px 0 0 0; font-size: 12px;">
+            Last updated: March 2026 | Read the full guide in DESIGN_SYSTEM.md
+        </p>
+    </div>
+</body>
+</html>

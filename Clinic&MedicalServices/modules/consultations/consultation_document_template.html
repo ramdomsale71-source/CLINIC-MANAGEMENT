@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultation Record</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            padding: 60px 50px;
+            color: #333;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+
+        .print-button-container {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            z-index: 100;
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #2E6F40 0%, #253D2C 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 0px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-print:hover {
+            background: #253D2C;
+            transform: translateY(-1px);
+        }
+
+        .btn-print:active {
+            transform: translateY(0px);
+        }
+
+        .header {
+            text-align: center;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #2E6F40;
+        }
+
+        .clinic-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #253D2C;
+            margin: 0 0 8px 0;
+        }
+
+        .clinic-subtitle {
+            font-size: 12px;
+            color: #68BA7F;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .document-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #253D2C;
+            margin: 40px 0 10px 0;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .document-meta {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 40px;
+            font-weight: 500;
+        }
+
+        .section {
+            margin: 30px 0;
+            page-break-inside: avoid;
+        }
+
+        .section-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #2E6F40;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e8e8e8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-row {
+            display: flex;
+            margin-bottom: 12px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #333;
+            width: 150px;
+            min-width: 150px;
+        }
+
+        .info-value {
+            color: #555;
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .info-value.large {
+            padding: 0;
+            background: transparent;
+            border: none;
+            margin-top: 5px;
+            white-space: pre-wrap;
+            color: #555;
+        }
+
+        .vital-signs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 20px;
+        }
+
+        .vital-item {
+            padding: 0;
+            background: transparent;
+            border: none;
+        }
+
+        .vital-label {
+            font-size: 11px;
+            color: #888;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .vital-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #253D2C;
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding-top: 30px;
+            border-top: 1px solid #e8e8e8;
+            text-align: center;
+            font-size: 11px;
+            color: #888;
+            line-height: 1.8;
+        }
+
+        .footer p {
+            margin: 5px 0;
+        }
+
+        @media print {
+            .print-button-container {
+                display: none !important;
+            }
+            
+            body {
+                padding: 40px;
+                background: white;
+                font-size: 12px;
+            }
+            
+            .header {
+                border-bottom: 2px solid #2E6F40 !important;
+                padding-bottom: 30px;
+                margin-bottom: 40px;
+            }
+            
+            .clinic-name {
+                color: #253D2C;
+            }
+            
+            .clinic-subtitle {
+                color: #68BA7F;
+            }
+            
+            .document-title,
+            .section-title {
+                color: #253D2C !important;
+            }
+            
+            .section {
+                margin: 30px 0;
+            }
+            
+            .info-row {
+                display: flex;
+                margin-bottom: 12px;
+            }
+            
+            .info-label {
+                color: #333;
+                font-weight: 600;
+                width: 150px;
+                min-width: 150px;
+            }
+            
+            .info-value {
+                color: #555;
+                flex: 1;
+            }
+            
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 15px 0;
+            }
+            
+            th {
+                background: #2E6F40 !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            td, th {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+            
+            @page {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        function handlePrint() {
+            setTimeout(() => {
+                window.print();
+                // Close window after print dialog closes
+                setTimeout(() => {
+                    window.close();
+                }, 500);
+            }, 100);
+        }
+        
+        // Also handle if user presses Ctrl+P or uses print from browser menu
+        window.addEventListener('afterprint', () => {
+            window.close();
+        });
+    </script>
+    <div class="print-button-container">
+        <button class="btn-print" onclick="handlePrint()">🖨️ Print This Document</button>
+    </div>
+
+    <div class="header">
+        <p class="clinic-name"><i class="fas fa-stethoscope"></i> Clinic & Medical Services</p>
+        <p class="clinic-subtitle">Consultation & Treatment Record</p>
+    </div>
+
+    <p class="document-title">CONSULTATION RECORD</p>
+    <p class="document-meta" id="documentMeta">Record ID: -</p>
+
+    <!-- Visit Information Section -->
+    <div class="section">
+        <div class="section-title">Visit Information</div>
+        <div class="info-row">
+            <div class="info-label">Student Name:</div>
+            <div class="info-value" id="studentName">-</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Student ID:</div>
+            <div class="info-value" id="studentId">-</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Visit Date & Time:</div>
+            <div class="info-value" id="visitDate">-</div>
+        </div>
+        <div class="info-row">
+            <div class="info-label">Recorded By:</div>
+            <div class="info-value" id="recordedBy">-</div>
+        </div>
+    </div>
+
+    <!-- Reason for Visit -->
+    <div class="section">
+        <div class="section-title">Reason for Visit</div>
+        <div class="info-value large" id="reasonForVisit">-</div>
+    </div>
+
+    <!-- Vital Signs Section -->
+    <div class="section">
+        <div class="section-title">Vital Signs</div>
+        <div class="vital-signs-grid">
+            <div class="vital-item">
+                <div class="vital-label">Blood Pressure</div>
+                <div class="vital-value" id="bloodPressure">-</div>
+            </div>
+            <div class="vital-item">
+                <div class="vital-label">Temperature</div>
+                <div class="vital-value" id="temperature">-</div>
+            </div>
+            <div class="vital-item">
+                <div class="vital-label">Pulse</div>
+                <div class="vital-value" id="pulse">-</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Treatment Section -->
+    <div class="section">
+        <div class="section-title">Treatment Provided</div>
+        <div class="info-value large" id="treatment">-</div>
+    </div>
+
+    <!-- Additional Notes -->
+    <div class="section">
+        <div class="section-title">Additional Notes</div>
+        <div class="info-value large" id="notes">-</div>
+    </div>
+
+    <!-- Diagnosis Section -->
+    <div class="section" id="diagnosisSection" style="display: none;">
+        <div class="section-title">Diagnosis</div>
+        <div class="info-value large" id="diagnosis">-</div>
+        <div class="info-row" style="margin-top: 15px;">
+            <div class="info-label">Reviewed By:</div>
+            <div class="info-value" id="reviewedBy">-</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>This is an official consultation record from the School Clinic Management System.</p>
+        <p>For inquiries, contact the Clinic Administrator.</p>
+    </div>
+
+    <script>
+        // Use DOMContentLoaded to prevent blocking
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeDocument);
+        } else {
+            initializeDocument();
+        }
+        
+        function initializeDocument() {
+            // Get consultation data from localStorage
+            const consultationData = JSON.parse(localStorage.getItem('consultationData') || '{}');
+            
+            // Populate document with data
+            document.getElementById('documentMeta').textContent = 'Record ID: #' + (consultationData.id || '-').toString().padStart(6, '0');
+            document.getElementById('studentName').textContent = consultationData.studentName || '-';
+            document.getElementById('studentId').textContent = consultationData.studentId || '-';
+            document.getElementById('visitDate').textContent = consultationData.visitDate || '-';
+            document.getElementById('recordedBy').textContent = consultationData.recordedBy || '-';
+            document.getElementById('reasonForVisit').textContent = consultationData.reason || '-';
+            document.getElementById('bloodPressure').textContent = consultationData.bloodPressure || 'Not recorded';
+            document.getElementById('temperature').textContent = consultationData.temperature || 'Not recorded';
+            document.getElementById('pulse').textContent = consultationData.pulse || 'Not recorded';
+            document.getElementById('treatment').textContent = consultationData.treatment || 'Not recorded';
+            document.getElementById('notes').textContent = consultationData.notes || 'None';
+            
+            // Show diagnosis section if available
+            if (consultationData.diagnosis) {
+                document.getElementById('diagnosisSection').style.display = 'block';
+                document.getElementById('diagnosis').textContent = consultationData.diagnosis;
+                document.getElementById('reviewedBy').textContent = consultationData.reviewedBy || '-';
+            }
+            
+            // Clear localStorage immediately
+            localStorage.removeItem('consultationData');
+        }
+    </script>
+</body>
+</html>

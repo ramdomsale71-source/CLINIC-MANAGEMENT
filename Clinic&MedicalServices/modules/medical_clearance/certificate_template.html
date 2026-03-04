@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Clearance Certificate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 60px 50px;
+            color: #333;
+            background: #ffffff;
+            line-height: 1.6;
+        }
+        
+        .print-button-container {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #e8e8e8;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            z-index: 100;
+        }
+        
+        .btn-print {
+            background: linear-gradient(135deg, #2E6F40 0%, #253D2C 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 0px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-print:hover {
+            background: #253D2C;
+            transform: translateY(-1px);
+        }
+        
+        .btn-print:active {
+            transform: translateY(0px);
+        }
+        
+        .document-container {
+            margin: 0;
+            background: white;
+            overflow: hidden;
+        }
+        
+        .doc-header {
+            background: white;
+            color: #333;
+            padding: 0;
+            text-align: center;
+            border-bottom: 0;
+        }
+        
+        .header-icon {
+            display: none;
+        }
+        
+        .clinic-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #253D2C;
+        }
+        
+        .clinic-subtitle {
+            font-size: 13px;
+            margin-bottom: 5px;
+            color: #68BA7F;
+            font-weight: 500;
+        }
+        
+        .clinic-address {
+            display: none;
+        }
+        
+        .doc-title {
+            text-align: center;
+            padding: 30px 0;
+            font-size: 22px;
+            font-weight: 700;
+            color: #253D2C;
+            border-bottom: 2px solid #f0f0f0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .doc-content {
+            padding: 0;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #333;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #f0f0f0;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .info-item {
+            font-size: 13px;
+        }
+        
+        .info-label {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        
+        .info-value {
+            font-size: 15px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .requirements-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        
+        .requirements-table thead {
+            background: #f8f9fa;
+        }
+        
+        .requirements-table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 700;
+            color: #333;
+            font-size: 12px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #e0e0e0;
+            letter-spacing: 0.5px;
+        }
+        
+        .requirements-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+        }
+        
+        .requirements-table tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+        
+        .requirement-name {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .requirement-status {
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-passed {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-failed {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status-na {
+            background: #e2e3e5;
+            color: #383d41;
+        }
+        
+        .findings-box {
+            padding: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        
+        .findings-label {
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+        }
+        
+        .findings-content {
+            color: #555;
+        }
+        
+        .signature-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 50px;
+            padding: 30px 40px 0 40px;
+            border-top: 2px solid #e0e0e0;
+        }
+        
+        .signature-box {
+            text-align: center;
+        }
+        
+        .signature-line {
+            border-top: 2px solid #333;
+            margin: 30px 0 8px 0;
+            height: 0;
+        }
+        
+        .signature-name {
+            font-weight: 600;
+            font-size: 13px;
+            text-transform: uppercase;
+        }
+        
+        .signature-title {
+            font-size: 11px;
+            color: #666;
+            margin-top: 2px;
+        }
+        
+        .doc-footer {
+            background: transparent;
+            padding: 0;
+            border-top: 1px solid #e0e0e0;
+            font-size: 11px;
+            color: #666;
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        @media print {
+            .print-button-container {
+                display: none !important;
+            }
+            
+            body {
+                padding: 40px;
+                background: white;
+                font-size: 12px;
+            }
+            
+            .header {
+                border-bottom: 2px solid #2E6F40 !important;
+                padding-bottom: 30px;
+                margin-bottom: 40px;
+            }
+            
+            .clinic-name {
+                color: #253D2C;
+            }
+            
+            .clinic-subtitle {
+                color: #68BA7F;
+            }
+            
+            .doc-title,
+            .section-title {
+                color: #253D2C !important;
+            }
+            
+            .section {
+                margin: 30px 0;
+            }
+            
+            .info-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 20px;
+            }
+            
+            .info-item {
+                break-inside: avoid;
+            }
+            
+            .info-label {
+                color: #333;
+                font-weight: 600;
+            }
+            
+            .info-value {
+                color: #555;
+            }
+            
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 15px 0;
+            }
+            
+            th {
+                background: #2E6F40 !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            td, th {
+                border: 1px solid #ddd;
+                padding: 8px;
+                text-align: left;
+            }
+            
+            .signature-section {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+                margin-top: 50px;
+                padding-top: 30px;
+                border-top: 2px solid #e0e0e0;
+            }
+            
+            @page {
+                margin: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 40px 20px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .signature-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .print-button-container {
+                padding: 15px 0;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        function handlePrint() {
+            setTimeout(() => {
+                window.print();
+                // Close window after print dialog closes
+                setTimeout(() => {
+                    window.close();
+                }, 500);
+            }, 100);
+        }
+        
+        // Also handle if user presses Ctrl+P or uses print from browser menu
+        window.addEventListener('afterprint', () => {
+            window.close();
+        });
+    </script>
+    <div class="print-button-container">
+        <button class="btn-print" onclick="handlePrint()">
+            <i class="fas fa-print"></i> Print Certificate
+        </button>
+    </div>
+    
+    <div class="document-container">
+        <div class="doc-header">
+            <div class="clinic-name">CLINIC & MEDICAL SERVICES</div>
+            <div class="clinic-subtitle">Medical Clearance Certificate</div>
+        </div>
+        
+        <div class="doc-title">
+            Medical Clearance Certificate
+        </div>
+        
+        <div class="doc-content" style="padding: 30px 40px;">
+            <!-- Student Information Section -->
+            <div class="section">
+                <div class="section-title">Student Information</div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Full Name</div>
+                        <div class="info-value" id="studentName">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Student ID</div>
+                        <div class="info-value" id="studentId">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Course</div>
+                        <div class="info-value" id="studentCourse">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Clearance Purpose</div>
+                        <div class="info-value" id="clearancePurpose">-</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Certificate Details Section -->
+            <div class="section">
+                <div class="section-title">Certificate Details</div>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Issued Date</div>
+                        <div class="info-value" id="issuedDate">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Valid Until</div>
+                        <div class="info-value" id="validUntil">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Issued By</div>
+                        <div class="info-value" id="issuedBy">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Certificate Status</div>
+                        <div class="info-value" id="certStatus" style="color: #155724; font-weight: 700;">
+                            <i class="fas fa-check-circle" style="color: #28a745;"></i> CLEARED
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Health Requirements Section -->
+            <div class="section">
+                <div class="section-title">Health Requirements Review</div>
+                <table class="requirements-table">
+                    <thead>
+                        <tr>
+                            <th>Requirement</th>
+                            <th style="text-align: center; width: 130px;">Status</th>
+                            <th>Remarks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requirementsBody">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Overall Findings Section -->
+            <div class="section">
+                <div class="findings-box">
+                    <div class="findings-label">Overall Findings & Assessment</div>
+                    <div class="findings-content" id="overallFindings">-</div>
+                </div>
+            </div>
+            
+            <!-- Signature Section -->
+            <div class="signature-section">
+                <div class="signature-box">
+                    <div class="signature-line"></div>
+                    <div class="signature-name" id="doctorName">Medical Officer / Physician</div>
+                    <div class="signature-title">Healthcare Provider</div>
+                </div>
+                <div class="signature-box">
+                    <div>Clinic Seal / Stamp</div>
+                    <div style="margin-top: 25px; padding: 30px; border: 2px dashed #ddd; text-align: center; color: #999;">
+                        [Clinic Official Seal]
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="doc-footer" style="padding: 20px 40px;">
+            <i class="fas fa-hospital-alt"></i> Clinic & Medical Services | Medical Clearance System<br>
+            This certificate is valid for the purpose stated above and is issued by the clinic medical professionals.<br>
+            Certificate Date: <span id="footerDate">February 17, 2026</span>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Retrieve data from localStorage
+            const clearanceData = JSON.parse(localStorage.getItem('clearanceData') || '{}');
+            
+            // Populate Student Information
+            document.getElementById('studentName').textContent = clearanceData.studentName || '-';
+            document.getElementById('studentId').textContent = clearanceData.studentId || '-';
+            document.getElementById('studentCourse').textContent = clearanceData.studentCourse || '-';
+            document.getElementById('clearancePurpose').textContent = clearanceData.clearancePurpose || '-';
+            
+            // Populate Certificate Details
+            document.getElementById('issuedDate').textContent = clearanceData.issuedDate || '-';
+            document.getElementById('validUntil').textContent = clearanceData.validUntil || '-';
+            document.getElementById('issuedBy').textContent = clearanceData.issuedBy || 'Medical Officer';
+            document.getElementById('footerDate').textContent = clearanceData.issuedDate || 'February 17, 2026';
+            
+            // Populate Overall Findings
+            document.getElementById('overallFindings').textContent = clearanceData.overallFindings || 'Fit for purpose stated above.';
+            
+            // Populate Doctor Name
+            document.getElementById('doctorName').textContent = clearanceData.issuedBy || 'Medical Officer / Physician';
+            
+            // Populate Health Requirements Table
+            const requirementsBody = document.getElementById('requirementsBody');
+            const requirements = clearanceData.requirements || {};
+            
+            const requirementItems = [
+                { key: 'physical_exam', name: 'Physical Examination' },
+                { key: 'dental_checkup', name: 'Dental Checkup' },
+                { key: 'chest_xray', name: 'Chest X-Ray' },
+                { key: 'drug_test', name: 'Drug Test' }
+            ];
+            
+            requirementItems.forEach(item => {
+                if (requirements[item.key]) {
+                    const status = requirements[item.key].status || 'na';
+                    const remarks = requirements[item.key].remarks || '-';
+                    
+                    let statusClass = 'status-na';
+                    let statusText = 'N/A';
+                    
+                    if (status === 'passed') {
+                        statusClass = 'status-passed';
+                        statusText = '✓ PASSED';
+                    } else if (status === 'failed') {
+                        statusClass = 'status-failed';
+                        statusText = '✗ FAILED';
+                    }
+                    
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td><span class="requirement-name">${item.name}</span></td>
+                        <td style="text-align: center;">
+                            <span class="requirement-status ${statusClass}">${statusText}</span>
+                        </td>
+                        <td>${remarks}</td>
+                    `;
+                    requirementsBody.appendChild(row);
+                }
+            });
+            
+            // Clean up localStorage immediately
+            localStorage.removeItem('clearanceData');
+        });
+    </script>
+</body>
+</html>
